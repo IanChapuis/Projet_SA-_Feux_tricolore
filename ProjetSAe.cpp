@@ -1,37 +1,37 @@
-#include "TP1.h"
+#include "ProjetSAe.h"
 #include <arduino.h>
-void gere_Sortie(uint8_t n_sortie, bool etat, bool Port) {
+void gere_Sortie(uint8_t n_sortie, bool etat, char port) {
   switch (port) {
-    case (B):
+    case ('B'):
       if (etat == true)
-        PORTB |= (1 << n_led);
+        PORTB |= (1 << n_sortie);
       else
-        PORTB &= ~(1 << n_led);
+        PORTB &= ~(1 << n_sortie);
       break;
-    case (C):
+    case ('C'):
       if (etat == true)
-        PORTC |= (1 << n_led);
+        PORTC |= (1 << n_sortie);
       else
-        PORTC &= ~(1 << n_led);
+        PORTC &= ~(1 << n_sortie);
       break;
-    case (D):
+    case ('D'):
       if (etat == true)
-        PORTD |= (1 << n_led);
+        PORTD |= (1 << n_sortie);
       else
-        PORTD &= ~(1 << n_led);
+        PORTD &= ~(1 << n_sortie);
       break;
   }
 }
 
-  int LectureEntree(uint8_t n_entree, bool Port) {
+  int LectureEntree(uint8_t n_entree, char port) {
     switch (port) {
-      case (C):
+      case ('C'):
         if ((PINC & (1 << n_entree)) == (1 << n_entree))
           return (1);
         else
           return (0);
         break;
-      case (D):
+      case ('D'):
         if ((PIND & (1 << n_entree)) == (1 << n_entree))
           return (1);
         else
