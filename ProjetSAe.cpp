@@ -20,6 +20,7 @@ void gere_SortieC(uint8_t n_sortie, bool etat)
 }
 void gere_SortieD(uint8_t n_sortie, bool etat)
 {
+    
     if (etat == true)
     {
         PORTD = PORTD | (1 << n_led);
